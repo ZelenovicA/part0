@@ -1,0 +1,15 @@
+```mermaid
+sequenceDiagram
+    participant browser
+    participant server
+
+    
+    browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa
+    Note left of browser: The browser submits the form to the server
+    activate server
+    server-->>browser: application/json, code 201 created
+    Note right of server: The server saves the form and answers with JSON "message":"note created"
+    Note left of browser: The browser directly updates the page with JavaScript
+    deactivate server
+    
+```
